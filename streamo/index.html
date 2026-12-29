@@ -29,20 +29,19 @@ body{
 a{color:var(--acc2);text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.kicker{font-size:14.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
 h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.02em}
 h1{font-size:clamp(34px,5.4vw,58px)}
 h2{font-size:clamp(26px,3.6vw,40px)}
-.sub{color:var(--dim);font-size:clamp(16px,1.8vw,19px);max-width:56ch}
+.sub{color:var(--dim);font-size:clamp(17.5px,2vw,21px);max-width:56ch}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,10,16,.72);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-nav img.mark{height:32px;width:32px;border-radius:8px;flex:0 0 auto}
-nav img.word{height:20px;width:auto;min-width:0;flex:0 1 auto}
+nav img.word{height:22px;width:auto;min-width:0;flex:0 1 auto}
 nav .sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:700;
-  padding:12px 22px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .15s,background .15s}
+  padding:12px 22px;border-radius:999px;font-size:16px;white-space:nowrap;transition:transform .15s,background .15s}
 .btn:hover{background:var(--acc2);transform:translateY(-1px);color:#fff}
 .btn svg{width:16px;height:16px;fill:currentColor}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -57,7 +56,7 @@ nav .sp{flex:1}
 .hero h1 span{color:var(--acc2)}
 .hero .sub{margin:20px 0 30px}
 .badges{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.micro{font-size:13px;color:var(--faint);margin-top:16px}
+.micro{font-size:14.5px;color:var(--faint);margin-top:16px}
 .phone{border-radius:36px;border:1px solid var(--line);background:#000;padding:10px;
   box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03);
   transform:rotate(2.5deg);max-width:300px;margin-left:auto}
@@ -72,24 +71,24 @@ section{padding:72px 0}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;position:relative}
-.step::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:800;color:var(--acc);
+.step::before{counter-increment:s;content:"0" counter(s);font-size:14.5px;font-weight:800;color:var(--acc);
   letter-spacing:.1em;display:block;margin-bottom:12px}
-.step h3{font-size:19px;margin-bottom:6px}
-.step p{color:var(--dim);font-size:15px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--dim);font-size:16.5px}
 
 /* shots */
 .shots{display:flex;gap:16px;overflow-x:auto;padding:8px 24px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .shots figure{scroll-snap-align:start;flex:0 0 220px}
 .shots img{border-radius:20px;border:1px solid var(--line);background:#000}
-.shots figcaption{font-size:13px;color:var(--faint);text-align:center;margin-top:10px}
+.shots figcaption{font-size:14px;color:var(--faint);text-align:center;margin-top:10px}
 
 /* features */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .15s,transform .15s}
 .feat:hover{border-color:rgba(226,48,110,.4);transform:translateY(-2px)}
 .feat svg{width:26px;height:26px;stroke:var(--acc2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
-.feat h3{font-size:17px;margin-bottom:6px}
-.feat p{color:var(--dim);font-size:14.5px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{color:var(--dim);font-size:16px}
 
 /* usp */
 .usp{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
@@ -98,23 +97,23 @@ section{padding:72px 0}
 .usp h2{margin-bottom:14px}
 .usp p{color:var(--dim)}
 .usp ul{list-style:none;margin-top:18px;display:grid;gap:10px}
-.usp li{padding-left:28px;position:relative;color:var(--ink);font-size:15.5px}
+.usp li{padding-left:28px;position:relative;color:var(--ink);font-size:17px}
 .usp li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,var(--acc2),var(--acc));}
 .usp .big{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .usp .big em{font-style:normal;color:var(--acc2)}
-.usp .side{color:var(--dim);font-size:15px}
+.usp .side{color:var(--dim);font-size:16.5px}
 
 /* support / footer */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .card h3{margin-bottom:8px}
-.card p{color:var(--dim);font-size:15px}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:14px}
+.card p{color:var(--dim);font-size:16.5px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:15px}
 footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 footer img{height:22px;opacity:.85}
 footer .sp{flex:1}
-.legal{max-width:70ch;margin-top:14px;font-size:13px}
+.legal{max-width:70ch;margin-top:14px;font-size:14px}
 
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;gap:40px}
@@ -126,7 +125,7 @@ footer .sp{flex:1}
 }
 @media(max-width:560px){
   nav .wrap{padding:0 16px;gap:10px}
-  nav .btn{padding:9px 14px;font-size:13px}
+  nav .btn{padding:9px 16px;font-size:14px}
   .badges .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -135,7 +134,6 @@ footer .sp{flex:1}
 <body>
 
 <nav><div class="wrap">
-  <img class="mark" src="img/icon.webp" alt="Streamo app icon">
   <img class="word" src="img/wordmark.webp" alt="Streamo">
   <span class="sp"></span>
   <a class="btn" href="https://play.google.com/store/apps/details?id=com.northgridlabs.streamo">
