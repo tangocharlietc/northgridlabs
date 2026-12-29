@@ -1,3 +1,248 @@
-<!doctype html><meta charset="utf-8"><title>Streamo — NorthGrid Labs</title>
-<h1>Streamo</h1><p>Video player for your own TV service portal. Includes no content.</p>
-<p><a href="/streamo/privacy.html">Privacy policy</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streamo — Live TV &amp; VOD for your own portal</title>
+<meta name="description" content="Streamo plays live TV and video on demand from the portal your TV provider gave you. Any Stalker or Ministra portal, 30-second setup, no dealer codes.">
+<link rel="canonical" href="https://northgridlabs.xyz/streamo/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Streamo — your portal, your TV, one clean player">
+<meta property="og:description" content="Live TV &amp; VOD from your own provider portal. Vendor-neutral, 30-second setup.">
+<meta property="og:image" content="https://northgridlabs.xyz/streamo/img/02_live_channel.webp">
+<meta name="theme-color" content="#0a0a10">
+<style>
+:root{
+  --bg:#0a0a10; --panel:#13131c; --panel2:#181824;
+  --ink:#eceaf1; --dim:#9c9aab; --faint:#6d6d80;
+  --acc:#e2306e; --acc2:#ff5c8f;
+  --line:rgba(255,255,255,.08);
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc2);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(26px,3.6vw,40px)}
+.sub{color:var(--dim);font-size:clamp(16px,1.8vw,19px);max-width:56ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,10,16,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav img.mark{height:32px;width:32px;border-radius:8px}
+nav img.word{height:20px;width:auto}
+nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:700;
+  padding:12px 22px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:var(--acc2);transform:translateY(-1px);color:#fff}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc2);background:transparent}
+
+/* hero */
+.hero{position:relative;padding:96px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(226,48,110,.20),transparent 70%);
+  left:35%;width:70%;filter:blur(10px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1 span{color:var(--acc2)}
+.hero .sub{margin:20px 0 30px}
+.badges{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.micro{font-size:13px;color:var(--faint);margin-top:16px}
+.phone{border-radius:36px;border:1px solid var(--line);background:#000;padding:10px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03);
+  transform:rotate(2.5deg);max-width:300px;margin-left:auto}
+.phone img{border-radius:26px;width:100%}
+
+/* sections */
+section{padding:72px 0}
+.band{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);border-top:1px solid var(--line)}
+.h2row{margin-bottom:36px}
+.h2row .sub{margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:800;color:var(--acc);
+  letter-spacing:.1em;display:block;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--dim);font-size:15px}
+
+/* shots */
+.shots{display:flex;gap:16px;overflow-x:auto;padding:8px 24px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots figure{scroll-snap-align:start;flex:0 0 220px}
+.shots img{border-radius:20px;border:1px solid var(--line);background:#000}
+.shots figcaption{font-size:13px;color:var(--faint);text-align:center;margin-top:10px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .15s,transform .15s}
+.feat:hover{border-color:rgba(226,48,110,.4);transform:translateY(-2px)}
+.feat svg{width:26px;height:26px;stroke:var(--acc2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.feat h3{font-size:17px;margin-bottom:6px}
+.feat p{color:var(--dim);font-size:14.5px}
+
+/* usp */
+.usp{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,rgba(226,48,110,.12),rgba(226,48,110,.03));
+  border:1px solid rgba(226,48,110,.25);border-radius:24px;padding:48px}
+.usp h2{margin-bottom:14px}
+.usp p{color:var(--dim)}
+.usp ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.usp li{padding-left:28px;position:relative;color:var(--ink);font-size:15.5px}
+.usp li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--acc2),var(--acc));}
+.usp .big{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.usp .big em{font-style:normal;color:var(--acc2)}
+.usp .side{color:var(--dim);font-size:15px}
+
+/* support / footer */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--dim);font-size:15px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer img{height:22px;opacity:.85}
+footer .sp{flex:1}
+.legal{max-width:70ch;margin-top:14px;font-size:13px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .phone{margin:0 auto;transform:rotate(0)}
+  .steps{grid-template-columns:1fr}
+  .usp{grid-template-columns:1fr;padding:32px}
+  .split{grid-template-columns:1fr}
+  section{padding:56px 0}
+}
+@media(max-width:560px){
+  nav .btn{padding:9px 15px;font-size:13px}
+  .badges .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img class="mark" src="img/icon.webp" alt="Streamo app icon">
+  <img class="word" src="img/wordmark.webp" alt="Streamo">
+  <span class="sp"></span>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.northgridlabs.streamo">
+    <svg viewBox="0 0 24 24"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4c-.7-.5-1.6 0-1.6.9z"/></svg>
+    Get on Google Play
+  </a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Live TV &middot; Movies &middot; Series</p>
+    <h1>One clean player for <span>your</span> TV service.</h1>
+    <p class="sub">Streamo plays live channels and video on demand from the portal your provider gave you. Paste the portal address, confirm your device ID, press play &mdash; about 30 seconds, no dealer codes.</p>
+    <div class="badges">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.northgridlabs.streamo">
+        <svg viewBox="0 0 24 24"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4c-.7-.5-1.6 0-1.6.9z"/></svg>
+        Get on Google Play
+      </a>
+      <a class="btn ghost" href="#features">See what's inside</a>
+    </div>
+    <p class="micro">A player, not a provider &mdash; Streamo includes no channels or content of its own.</p>
+  </div>
+  <div class="phone"><img src="img/02_live_channel.webp" alt="Streamo playing a live channel with on-screen controls" loading="eager" fetchpriority="high"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="h2row">
+    <p class="kicker">Setup</p>
+    <h2>From install to watching in three steps.</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><h3>Paste your portal</h3><p>Enter the portal address from your TV service provider &mdash; Stalker or Ministra.</p></div>
+    <div class="step"><h3>Confirm device ID</h3><p>Streamo shows your MAC address and generates one if needed. That's the whole identity.</p></div>
+    <div class="step"><h3>Press play</h3><p>Channels, movies and series load straight in. Save the profile for next time.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="h2row">
+    <p class="kicker">The app</p>
+    <h2>Fast where it counts, quiet where it should be.</h2>
+  </div>
+</div>
+<div class="shots">
+  <figure><img src="img/01_live_genres.webp" alt="Live TV genre list"><figcaption>Live TV, grouped your way</figcaption></figure>
+  <figure><img src="img/02b_live_list.webp" alt="Channel list with a live program"><figcaption>Browse while you watch</figcaption></figure>
+  <figure><img src="img/03_vod_sintel.webp" alt="A movie playing with seek controls"><figcaption>Movies &amp; series on demand</figcaption></figure>
+  <figure><img src="img/06_provider_form.webp" alt="Provider setup form"><figcaption>Portal URL + MAC. That's it.</figcaption></figure>
+  <figure><img src="img/05_providers.webp" alt="Saved provider profiles"><figcaption>Multiple providers, saved</figcaption></figure>
+  <figure><img src="img/04_settings.webp" alt="Grouped settings cards"><figcaption>Settings that stay out of the way</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="h2row">
+    <p class="kicker">Features</p>
+    <h2>Everything a good player owes you. Nothing it doesn't.</h2>
+  </div>
+  <div class="grid">
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg><h3>Live TV &amp; guide</h3><p>Channels grouped by genre with a program guide, so you always know what's on.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><h3>Movies &amp; series</h3><p>Full VOD catalogs with poster-style browsing, resume-from-where-you-left, episode auto-next.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><h3>Offline downloads</h3><p>Save titles for later and watch the download progress live &mdash; per item, with speed.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="13" y="12" width="6" height="5" rx="1"/></svg><h3>Picture-in-picture</h3><p>Video floats in its own window while you use other apps. Your show doesn't stop.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><h3>Continuous play</h3><p>Next episode starts automatically. Toggle it off anytime in playback settings.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><h3>Search that tells you</h3><p>Searches the whole catalog page by page and reports progress as it goes &mdash; never a dead screen.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><h3>Favorites &amp; recent</h3><p>Pin what you love, jump back to what you just watched.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Parental PIN</h3><p>Lock restricted categories behind a PIN you control.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg><h3>Subtitles &amp; audio</h3><p>Preferred language, size, position and background &mdash; set once, applied everywhere.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="usp">
+    <div>
+      <p class="big">Vendor-neutral.<br><em>That's the whole point.</em></p>
+      <p class="side" style="margin-top:14px">Some players only work with provider codes sold by dealers. Streamo takes the portal address your provider already gave you &mdash; anyone's.</p>
+    </div>
+    <ul>
+      <li>Any Stalker or Ministra portal URL</li>
+      <li>No dealer codes, no activation fees</li>
+      <li>Multiple provider profiles, saved</li>
+      <li>About 30 seconds from install to playing</li>
+      <li>Your settings stay on your device</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="split">
+    <div class="card">
+      <h3>Simple pricing</h3>
+      <p>One yearly subscription through Google Play. Cancel anytime from your Play account &mdash; you're always in control.</p>
+    </div>
+    <div class="card">
+      <h3>Support</h3>
+      <p>Setup questions or a feature idea? Email <a href="mailto:support@northgridlabs.xyz">support@northgridlabs.xyz</a> &mdash; a person reads it.</p>
+    </div>
+  </div>
+  <p class="legal" style="color:var(--faint)">Streamo is a media player for content you already have access to. It includes no channels, movies or subscriptions to content. You are responsible for having permission to access the services you configure. HD/4K playback depends on your provider and device.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="img/wordmark.webp" alt="Streamo" style="height:20px">
+  <span>&copy; NorthGrid Labs</span>
+  <span class="sp"></span>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="mailto:support@northgridlabs.xyz">Support</a>
+</div></footer>
+
+</body>
+</html>

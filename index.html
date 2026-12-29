@@ -1,4 +1,59 @@
-<!doctype html><meta charset="utf-8"><title>NorthGrid Labs</title>
-<h1>NorthGrid Labs</h1><p>Android apps.</p>
-<p><a href="/streamo/">Streamo</a> — video player</p>
-<p>Contact: <a href="mailto:support@northgridlabs.xyz">support@northgridlabs.xyz</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NorthGrid Labs</title>
+<meta name="description" content="NorthGrid Labs — lean Android apps.">
+<link rel="canonical" href="https://northgridlabs.xyz/">
+<meta name="theme-color" content="#0a0a10">
+<style>
+:root{--bg:#0a0a10;--panel:#13131c;--ink:#eceaf1;--dim:#9c9aab;--faint:#6d6d80;--acc:#e2306e;--acc2:#ff5c8f;--line:rgba(255,255,255,.08);--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc2);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;width:100%}
+header{padding:110px 0 40px;position:relative}
+header::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(closest-side,rgba(226,48,110,.16),transparent 70%);pointer-events:none}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:clamp(34px,5.4vw,52px);letter-spacing:-.02em;margin:10px 0 14px}
+.sub{color:var(--dim);font-size:18px}
+main{flex:1}
+.app{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;margin-top:36px;transition:border-color .15s,transform .15s}
+.app:hover{border-color:rgba(226,48,110,.4);transform:translateY(-2px)}
+.app img{width:56px;height:56px;border-radius:14px}
+.app h2{font-size:20px;color:var(--ink)}
+.app p{color:var(--dim);font-size:14.5px}
+.app .go{margin-left:auto;color:var(--acc2);font-size:22px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:18px}
+footer .sp{flex:1}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <p class="kicker">NorthGrid Labs</p>
+  <h1>Lean Android apps.</h1>
+  <p class="sub">Small, fast, and honest about what they do.</p>
+</div></header>
+
+<main><div class="wrap">
+  <a class="app" href="/streamo/">
+    <img src="/streamo/img/icon.webp" alt="Streamo app icon">
+    <div>
+      <h2>Streamo</h2>
+      <p>Live TV &amp; VOD player for your own provider portal. No dealer codes, 30-second setup.</p>
+    </div>
+    <span class="go">&rarr;</span>
+  </a>
+</div></main>
+
+<footer><div class="wrap">
+  <span>&copy; NorthGrid Labs</span>
+  <span class="sp"></span>
+  <a href="mailto:support@northgridlabs.xyz">support@northgridlabs.xyz</a>
+</div></footer>
+
+</body>
+</html>
