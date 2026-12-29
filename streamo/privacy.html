@@ -1,23 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streamo Privacy Policy</title><style>
-*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1c2330;background:#f7f8fa;line-height:1.65;padding:2rem 1rem}
-main{max-width:640px;margin:3rem auto;background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:2.5rem}
-h1{font-size:1.6rem;margin-bottom:.25rem}
-h1+p{color:#5b6472;margin-bottom:1.5rem}
-p{margin:.9rem 0}
-b{color:#1c2330}
-a{color:#2563eb;text-decoration:none}
-a:hover{text-decoration:underline}
-ul{margin:.5rem 0 .5rem 1.25rem}
-li{margin:.3rem 0}
-.fine{margin-top:2rem;padding-top:1rem;border-top:1px solid #e4e7ec;font-size:.85rem;color:#5b6472}
-</style></head><body><main>
-<h1>Streamo Privacy Policy</h1>
-<p>Streamo by NorthGrid Labs &mdash; effective December 28, 2026.</p>
-<p>Streamo is a video player. It includes no channels or content.</p>
-<p><b>Stored on your device only:</b> the portal address and device identity you enter, favorites, history, settings and downloads. Saved profiles are encrypted. Uninstalling the app removes them.</p>
-<p><b>Sent over the network:</b> your portal details and device identity go only to the TV provider you configure, so it can authenticate you and stream. Some providers use unencrypted HTTP.</p>
-<p><b>Payments:</b> subscriptions are processed by Google Play. We receive no card details.</p>
-<p>We run no servers, collect no analytics, show no ads and sell no data.</p>
-<p class="fine">Contact: <a href="mailto:northgridlabsdev@gmail.com">northgridlabsdev@gmail.com</a></p>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streamo Privacy Policy — NorthGrid Labs</title>
+<meta name="description" content="Privacy policy for the Streamo Android app.">
+<link rel="canonical" href="https://northgridlabs.xyz/streamo/privacy.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="theme-color" content="#0a0a10">
+<style>
+:root{--bg:#0a0a10;--panel:#13131c;--ink:#eceaf1;--dim:#9c9aab;--faint:#6d6d80;--acc:#e2306e;--acc2:#ff5c8f;--line:rgba(255,255,255,.08);--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2);text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(10,10,16,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav img.mark{height:32px;width:32px;border-radius:8px}
+nav img.word{height:20px;width:auto}
+nav .sp{flex:1}
+nav a{color:var(--dim);font-size:14px}
+nav a:hover{color:var(--acc2)}
+main{padding:64px 0 80px}
+h1{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;margin-bottom:6px}
+.date{color:var(--faint);font-size:14px;margin-bottom:36px}
+h2{font-size:19px;margin:32px 0 8px;color:var(--ink)}
+p,li{color:var(--dim)}
+ul{padding-left:22px;margin:8px 0}
+li{margin-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:18px;align-items:center}
+footer .sp{flex:1}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img class="mark" src="img/icon.webp" alt="Streamo app icon">
+  <img class="word" src="img/wordmark.webp" alt="Streamo">
+  <span class="sp"></span>
+  <a href="/streamo/">Back to Streamo</a>
+</div></nav>
+
+<main><div class="wrap">
+  <h1>Privacy Policy</h1>
+  <p class="date">Streamo by NorthGrid Labs &mdash; effective December 28, 2026</p>
+
+  <p>Streamo is a video player. It includes no channels or content.</p>
+
+  <div class="card">
+    <h2>Stored on your device only</h2>
+    <p>The portal address and device identity you enter, favorites, history, settings and downloads. Saved profiles are encrypted. Uninstalling the app removes them.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sent over the network</h2>
+    <p>Your portal details and device identity go only to the TV provider you configure, so it can authenticate you and stream. Some providers use unencrypted HTTP.</p>
+  </div>
+
+  <div class="card">
+    <h2>Payments</h2>
+    <p>Subscriptions are processed by Google Play. We receive no card details.</p>
+  </div>
+
+  <p style="margin-top:26px">We run no servers, collect no analytics, show no ads and sell no data.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:northgridlabsdev@gmail.com">northgridlabsdev@gmail.com</a></p>
+</div></main>
+
+<footer><div class="wrap">
+  <span>&copy; NorthGrid Labs</span>
+  <span class="sp"></span>
+  <a href="/streamo/">Streamo</a>
+  <a href="mailto:support@northgridlabs.xyz">Support</a>
+</div></footer>
+
+</body>
+</html>
