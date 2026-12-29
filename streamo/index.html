@@ -38,8 +38,8 @@ h2{font-size:clamp(26px,3.6vw,40px)}
 /* nav */
 nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,10,16,.72);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-nav img.mark{height:32px;width:32px;border-radius:8px}
-nav img.word{height:20px;width:auto}
+nav img.mark{height:32px;width:32px;border-radius:8px;flex:0 0 auto}
+nav img.word{height:20px;width:auto;min-width:0;flex:0 1 auto}
 nav .sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:700;
   padding:12px 22px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .15s,background .15s}
@@ -50,9 +50,9 @@ nav .sp{flex:1}
 
 /* hero */
 .hero{position:relative;padding:96px 0 72px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;pointer-events:none;
+.hero::before{content:"";position:absolute;top:-20%;right:0;height:640px;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,48,110,.20),transparent 70%);
-  left:35%;width:70%;filter:blur(10px)}
+  width:min(70%,820px);filter:blur(10px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .hero h1 span{color:var(--acc2)}
 .hero .sub{margin:20px 0 30px}
@@ -125,7 +125,8 @@ footer .sp{flex:1}
   section{padding:56px 0}
 }
 @media(max-width:560px){
-  nav .btn{padding:9px 15px;font-size:13px}
+  nav .wrap{padding:0 16px;gap:10px}
+  nav .btn{padding:9px 14px;font-size:13px}
   .badges .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
