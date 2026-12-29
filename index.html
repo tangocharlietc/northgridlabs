@@ -4,46 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NorthGrid Labs</title>
-<meta name="description" content="NorthGrid Labs — lean Android apps.">
+<meta name="description" content="NorthGrid Labs — a small software studio building lean, honest Android apps.">
 <link rel="canonical" href="https://northgridlabs.xyz/">
-<meta name="theme-color" content="#0a0a10">
+<meta name="theme-color" content="#0d0f13">
 <style>
-:root{--bg:#0a0a10;--panel:#13131c;--ink:#eceaf1;--dim:#9c9aab;--faint:#6d6d80;--acc:#e2306e;--acc2:#ff5c8f;--line:rgba(255,255,255,.08);--r:18px}
+:root{
+  --bg:#0d0f13; --panel:#15181e; --panel2:#1a1e25;
+  --ink:#e9ebef; --dim:#9aa3b2; --faint:#6b7482;
+  --acc:#5aa2f5; --acc2:#8fc1f8;
+  --line:rgba(233,235,239,.08);
+  --r:16px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body{
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh; display:flex; flex-direction:column;
+}
 a{color:var(--acc2);text-decoration:none}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px;width:100%}
-header{padding:110px 0 40px;position:relative}
-header::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(closest-side,rgba(226,48,110,.16),transparent 70%);pointer-events:none}
-.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
-h1{font-size:clamp(34px,5.4vw,52px);letter-spacing:-.02em;margin:10px 0 14px}
-.sub{color:var(--dim);font-size:18px}
+img{max-width:100%;display:block}
+.wrap{max-width:840px;margin:0 auto;padding:0 24px;width:100%}
+
+header{padding:clamp(72px,14vh,140px) 0 48px;position:relative}
+header::before{content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);
+  width:720px;height:420px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(90,162,245,.13),transparent 72%)}
+.kicker{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:clamp(34px,5.6vw,54px);line-height:1.1;letter-spacing:-.025em;margin:14px 0 18px}
+.sub{color:var(--dim);font-size:clamp(16px,2vw,19px);max-width:52ch}
+
 main{flex:1}
-.app{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;margin-top:36px;transition:border-color .15s,transform .15s}
-.app:hover{border-color:rgba(226,48,110,.4);transform:translateY(-2px)}
-.app img{width:56px;height:56px;border-radius:14px}
-.app h2{font-size:20px;color:var(--ink)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.p h2{font-size:15px;letter-spacing:.02em;margin-bottom:6px}
+.p p{color:var(--dim);font-size:14px}
+.p .n{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.12em;display:block;margin-bottom:10px}
+
+.section-label{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:64px 0 16px}
+.app{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:22px 26px;transition:border-color .15s,transform .15s}
+.app:hover{border-color:rgba(90,162,245,.45);transform:translateY(-2px)}
+.app img{width:54px;height:54px;border-radius:14px}
+.app h2{font-size:19px;color:var(--ink);letter-spacing:-.01em}
 .app p{color:var(--dim);font-size:14.5px}
-.app .go{margin-left:auto;color:var(--acc2);font-size:22px}
-footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0;color:var(--faint);font-size:14px}
-footer .wrap{display:flex;gap:18px}
+.app .go{margin-left:auto;color:var(--acc2);font-size:20px;flex:0 0 auto}
+
+footer{border-top:1px solid var(--line);margin-top:84px;padding:26px 0;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 footer .sp{flex:1}
+
+@media(max-width:640px){
+  .principles{grid-template-columns:1fr}
+  .app{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
   <p class="kicker">NorthGrid Labs</p>
-  <h1>Lean Android apps.</h1>
-  <p class="sub">Small, fast, and honest about what they do.</p>
+  <h1>Software that earns its weight.</h1>
+  <p class="sub">A small studio building lean Android apps — each one does a single job, does it fast, and stays out of your way.</p>
+
+  <div class="principles">
+    <div class="p"><span class="n">01</span><h2>Small on purpose</h2><p>Megabytes, not hundreds. Every dependency argues for its place.</p></div>
+    <div class="p"><span class="n">02</span><h2>Fast by default</h2><p>Cold start to content in a blink. No splash theater, no spinners that lie.</p></div>
+    <div class="p"><span class="n">03</span><h2>Honest about data</h2><p>Your settings live on your device. No analytics, no ads, no shadow sync.</p></div>
+  </div>
 </div></header>
 
 <main><div class="wrap">
+  <p class="section-label">Apps</p>
   <a class="app" href="/streamo/">
     <img src="/streamo/img/icon.webp" alt="Streamo app icon">
     <div>
       <h2>Streamo</h2>
-      <p>Live TV &amp; VOD player for your own provider portal. No dealer codes, 30-second setup.</p>
+      <p>Live TV &amp; VOD player for your own provider portal. Vendor-neutral, 30-second setup.</p>
     </div>
     <span class="go">&rarr;</span>
   </a>
