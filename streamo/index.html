@@ -120,10 +120,25 @@ section{padding:72px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .card h3{margin-bottom:8px}
 .card p{color:var(--dim);font-size:16.5px}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:15px}
-footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-footer img{height:22px;opacity:.85}
-footer .sp{flex:1}
+footer{border-top:1px solid var(--line);padding:56px 0 0;color:var(--faint);font-size:15px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer img.brand{width:100%;max-width:230px;height:auto;opacity:.9;margin-bottom:14px}
+footer .tag{color:var(--dim);font-size:15px;max-width:32ch;line-height:1.6}
+footer h4{color:var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{margin-bottom:10px}
+footer a{color:var(--dim);transition:color .15s}
+footer a:hover{color:var(--acc2)}
+footer .bar{margin-top:48px;border-top:1px solid var(--line);padding:20px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+footer .bar .sp{flex:1}
+@media(max-width:760px){
+  body{font-size:17.5px}
+  footer{font-size:16.5px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:32px}
+  footer .bar{font-size:15px}
+  .legal{font-size:15.5px}
+  .micro{font-size:16px}
+}
 .legal{max-width:70ch;margin-top:14px;font-size:14px}
 
 @media(max-width:860px){
@@ -208,6 +223,7 @@ footer .sp{flex:1}
     <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><h3>Movies &amp; series</h3><p>Full VOD catalogs with poster-style browsing, resume-from-where-you-left, episode auto-next.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><h3>Offline downloads</h3><p>Save titles for later and watch the download progress live &mdash; per item, with speed.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="13" y="12" width="6" height="5" rx="1"/></svg><h3>Picture-in-picture</h3><p>Video floats in its own window while you use other apps. Your show doesn't stop.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><h3>Background audio</h3><p>Music channels keep playing after the app is closed, with pause and stop right in the notification.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><h3>Continuous play</h3><p>Next episode starts automatically. Toggle it off anytime in playback settings.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><h3>Search that tells you</h3><p>Searches the whole catalog page by page and reports progress as it goes &mdash; never a dead screen.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><h3>Favorites &amp; recent</h3><p>Pin what you love, jump back to what you just watched.</p></div>
@@ -251,12 +267,38 @@ footer .sp{flex:1}
 </div></section>
 
 <footer><div class="wrap">
-  <img src="img/wordmark.webp" alt="Streamo" style="height:20px">
-  <span>&copy; NorthGrid Labs</span>
-  <span class="sp"></span>
-  <a href="privacy.html">Privacy policy</a>
-  <a href="terms.html">Terms</a>
-  <a href="mailto:northgridlabsdev@gmail.com">Support</a>
+  <div class="cols">
+    <div>
+      <img class="brand" src="img/wordmark.webp" alt="Streamo">
+      <p class="tag">Live TV and VOD from your own portal — one player, seven accents, no clutter.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.northgridlabs.streamo">Google Play</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="mailto:northgridlabsdev@gmail.com">northgridlabsdev@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar">
+    <span>&copy; 2026 NorthGrid Labs</span>
+    <span class="sp"></span>
+    <span>Streamo is a media player — no content included.</span>
+  </div>
 </div></footer>
 
 <script>
